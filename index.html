@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Taufiqur Rahman — SCM & Operations Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d14;
+    --surface: #10141f;
+    --surface2: #151a27;
+    --border: rgba(255,255,255,0.06);
+    --accent: #c8a96e;
+    --accent2: #7ec8c8;
+    --text: #e8e4dc;
+    --muted: #8a8d96;
+    --gold: linear-gradient(135deg, #c8a96e, #e8d5a3, #c8a96e);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 10% 10%, rgba(200,169,110,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 80%, rgba(126,200,200,0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Noise overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 150px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,13,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    max-width: 720px;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    padding: 8px 16px;
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 2px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 .name-line {
+    display: block;
+    background: var(--gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-role {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+
+  .hero-role span {
+    color: var(--accent2);
+  }
+
+  .hero-summary {
+    font-size: 16px;
+    color: rgba(232,228,220,0.7);
+    max-width: 580px;
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--accent);
+    color: #0a0d14;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: #e8d5a3;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 1px solid rgba(200,169,110,0.4);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    background: rgba(200,169,110,0.08);
+  }
+
+  /* HERO DECORATIVE LINE */
+  .hero-line {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 300px;
+    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+    opacity: 0.4;
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 90px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* MAIN CONTENT */
+  main {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px 100px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 100px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    color: var(--accent);
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .skill-item {
+    background: var(--surface);
+    padding: 24px 28px;
+    transition: background 0.3s;
+  }
+
+  .skill-item:hover {
+    background: var(--surface2);
+  }
+
+  .skill-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .skill-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .skill-bar-bg {
+    height: 2px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 1px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+
+  .skill-bar {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 1px;
+  }
+
+  /* EXPERIENCE */
+  .experience-block {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .exp-meta {
+    padding-top: 4px;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .exp-period {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  .exp-details {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .exp-details li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    font-size: 15px;
+    color: rgba(232,228,220,0.75);
+    line-height: 1.6;
+  }
+
+  .exp-details li::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .project-card {
+    background: var(--surface);
+    padding: 40px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    background: var(--surface2);
+  }
+
+  .project-card:hover::before {
+    opacity: 1;
+  }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(200,169,110,0.08);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .project-tag {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid rgba(126,200,200,0.2);
+    padding: 5px 10px;
+    border-radius: 2px;
+  }
+
+  /* TOOLS */
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tool-badge {
+    padding: 12px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 14px;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+
+  .tool-badge:hover {
+    border-color: rgba(200,169,110,0.4);
+    color: var(--accent);
+  }
+
+  /* TRAINING */
+  .training-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .training-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .training-topic {
+    font-size: 15px;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .training-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .training-points {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    list-style: none;
+  }
+
+  .training-points li {
+    font-size: 14px;
+    color: rgba(232,228,220,0.7);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .training-points li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    font-size: 7px;
+    color: var(--accent);
+    top: 5px;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .contact-item {
+    background: var(--surface);
+    padding: 40px;
+    transition: background 0.3s;
+  }
+
+  .contact-item:hover {
+    background: var(--surface2);
+  }
+
+  .contact-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .contact-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--text);
+  }
+
+  .contact-value a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-value a:hover { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 2;
+    padding: 40px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--accent);
+    opacity: 0.7;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-label   { animation: fadeUp 0.6s ease both; }
+  .hero h1      { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-role    { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-summary { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-cta     { animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-stats   { animation: fadeUp 0.6s 0.5s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-stats { display: none; }
+    main { padding: 0 24px 80px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .experience-block { grid-template-columns: 1fr; gap: 24px; }
+    .training-card { grid-template-columns: 1fr; }
+    footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MTR</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn-primary" href="mailto:asif.eee.scm@gmail.com" style="padding:10px 24px;">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">SCM & Operations Portfolio</div>
+    <h1>
+      <span class="name-line">Md Taufiqur</span>
+      Rahman
+    </h1>
+    <p class="hero-role">
+      Materials Operation Leader at <span>DBG Technology BD Ltd</span>
+    </p>
+    <p class="hero-summary">
+      Results-driven supply chain professional specialising in production line support, inventory control, KPI reporting, and SOP compliance in a fast-paced manufacturing environment.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="https://linkedin.com/in/taufiqur-asif-bubt" target="_blank" class="btn-outline">LinkedIn Profile</a>
+    </div>
+  </div>
+
+  <div class="hero-line"></div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">4+</span>
+      <span class="stat-label">Projects</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Teams Coordinated</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">SOP Focus</span>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Core Competencies</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-icon">📦</div>
+        <div class="skill-name">Material Planning</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Inventory Control</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Shortage Handling</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📈</div>
+        <div class="skill-name">KPI Tracking</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">✅</div>
+        <div class="skill-name">SOP Compliance</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:93%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">🔍</div>
+        <div class="skill-name">Root Cause Analysis</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">🤝</div>
+        <div class="skill-name">Cross-team Coordination</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-name">Process Improvement</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:82%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">🏭</div>
+        <div class="skill-name">Line Support</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:95%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Professional Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="experience-block">
+      <div class="exp-meta">
+        <div class="exp-company">DBG Technology BD Ltd</div>
+        <div class="exp-role">Materials Operation Leader</div>
+        <div class="exp-period">Current Position</div>
+      </div>
+      <ul class="exp-details">
+        <li>Ensure on-time material availability for production lines, reducing idle time through proactive coordination with PMC and warehouse teams.</li>
+        <li>Monitor and resolve material shortages in real-time, coordinating urgent replenishment to prevent line stoppages.</li>
+        <li>Maintain strict SOP and process compliance on the shop floor, upholding quality standards across all shifts.</li>
+        <li>Prepare and present daily and weekly KPI and production reports to operations leadership, enabling data-driven decisions.</li>
+        <li>Coordinate with PMC, IQC, Warehouse, and Production cross-functional teams to maintain seamless workflow.</li>
+        <li>Lead incident investigations and process skip analyses to identify root causes and implement corrective actions.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Key Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-title">Production KPI Dashboard</div>
+        <p class="project-desc">Developed and maintained Excel-based KPI dashboards tracking daily production output, line performance, shortage rates, and SOP compliance — used directly by operations leadership for strategic decisions.</p>
+        <span class="project-tag">Excel · Dashboard · Reporting</span>
+      </div>
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-title">SCM Shortage Control Tracker</div>
+        <p class="project-desc">Built a live shortage monitoring sheet using XLOOKUP-based auto-matching to accelerate material replenishment cycles and significantly reduce production line stoppage risk.</p>
+        <span class="project-tag">Excel · XLOOKUP · Supply Chain</span>
+      </div>
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-title">SOP Violation & Process Skip Report System</div>
+        <p class="project-desc">Designed a structured incident reporting and corrective action system for SOP violations and skipped process cases, providing consistent documentation across all shifts and teams.</p>
+        <span class="project-tag">Process Control · Quality · Documentation</span>
+      </div>
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-title">Inventory Movement & Line Support Log</div>
+        <p class="project-desc">Implemented a material movement and line support log system to improve end-to-end traceability between warehouse, PMC, and the production floor, reducing discrepancies and delays.</p>
+        <span class="project-tag">Inventory · Traceability · Coordination</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Tools & Technology</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="tools-row">
+      <div class="tool-badge">Microsoft Excel — Advanced</div>
+      <div class="tool-badge">Excel Dashboards & Formulas</div>
+      <div class="tool-badge">XLOOKUP & Dynamic Arrays</div>
+      <div class="tool-badge">Spreadsheet Reporting Systems</div>
+      <div class="tool-badge">Production & Inventory Systems</div>
+      <div class="tool-badge">AutoCAD (In Progress)</div>
+    </div>
+  </section>
+
+  <!-- TRAINING -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Training & Development</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="training-card">
+      <div>
+        <div class="training-title">Professional Development Training</div>
+        <div class="training-topic">Body Language for Professional Success</div>
+        <p class="training-desc">A focused one-day professional development programme exploring the impact of non-verbal communication in workplace leadership and team dynamics.</p>
+      </div>
+      <ul class="training-points">
+        <li>Understanding professional body language in workplace communication</li>
+        <li>Non-verbal signals for leadership and team coordination effectiveness</li>
+        <li>Building confidence through posture, gesture, and eye contact</li>
+        <li>Applying body language techniques in meetings and presentations</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Get in Touch</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-label">Email</div>
+        <div class="contact-value"><a href="mailto:asif.eee.scm@gmail.com">asif.eee.scm@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Phone</div>
+        <div class="contact-value"><a href="tel:+8801935780100">+880 1935 780100</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value"><a href="https://linkedin.com/in/taufiqur-asif-bubt" target="_blank">taufiqur-asif-bubt</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Bangladesh</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-copy">© 2026 All rights reserved.</div>
+  <div class="footer-name">Md Taufiqur Rahman — SCM & Operations</div>
+</footer>
+
+</body>
+</html>
